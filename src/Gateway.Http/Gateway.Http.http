@@ -1,0 +1,6 @@
+@Gateway.Http_HostAddress = http://localhost:5021
+
+GET {{Gateway.Http_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

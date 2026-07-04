@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+option csharp_namespace = "Orders.Grpc";
+
+package orders;
+
+// Proto-first contract: the .proto file is the single source of truth for
+// the service surface; C# types are generated from it at build time.
+service OrdersService {
+  // Unary RPC: create a single order and get the created resource back.
+  rpc CreateOrder (CreateOrderRequest) returns (OrderReply);
+
+  // Unary RPC: fetch a single order by id.
+  rpc GetOrder (GetOrderRequest) returns (OrderReply);
+
+  // Server-streaming RPC: subscribe to status updates for an order until
+  // it reaches a terminal state. Demonstrates long-lived streaming, which
+  // REST/GraphQL model far more awkwardly than gRPC does natively.
+  rpc StreamOrderStatus (GetOrderRequest) returns (stream OrderStatusUpdate);
+}
+
+message CreateOrderRequest {
+  string product_sku = 1;
+  int32 quantity = 2;
+  double unit_price = 3;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message OrderReply {
+  string order_id = 1;
+  string product_sku = 2;
+  int32 quantity = 3;
+  double unit_price = 4;
+  string status = 5;
+}
+
+message OrderStatusUpdate {
+  string order_id = 1;
+  string status = 2;
+  string occurred_at = 3;
+}

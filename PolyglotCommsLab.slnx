@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Catalog.GraphQl/Catalog.GraphQl.csproj" />
+    <Project Path="src/Events.Kafka/Events.Kafka.csproj" />
+    <Project Path="src/Gateway.Http/Gateway.Http.csproj" />
+    <Project Path="src/Notifications.RabbitMq/Notifications.RabbitMq.csproj" />
+    <Project Path="src/Orders.Grpc/Orders.Grpc.csproj" />
+    <Project Path="src/Shared.Contracts/Shared.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Catalog.GraphQl.Tests/Catalog.GraphQl.Tests.csproj" />
+    <Project Path="tests/Events.Kafka.Tests/Events.Kafka.Tests.csproj" />
+    <Project Path="tests/Gateway.Http.Tests/Gateway.Http.Tests.csproj" />
+    <Project Path="tests/Notifications.RabbitMq.Tests/Notifications.RabbitMq.Tests.csproj" />
+    <Project Path="tests/Orders.Grpc.Tests/Orders.Grpc.Tests.csproj" />
+  </Folder>
+</Solution>
